@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AturKu | Catat pengeluaran harian, lihat ke mana uangmu pergi</title>
+    <meta
+      name="description"
+      content="AturKu adalah pencatat pengeluaran harian yang gratis dan tanpa akun. Catat jajan, ongkos, dan hiburan, lalu lihat kategori mana yang paling banyak menghabiskan uangmu."
+    />
+    <meta name="theme-color" content="#e8eddf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141c17" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#isi">Lewati ke isi halaman</a>
+
+    <header class="site-header wrap">
+      <a class="logo" href="index.html" aria-label="AturKu, beranda">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="bar-food" x="3" y="5" width="22" height="5" rx="2.5" />
+          <rect class="bar-transport" x="3" y="13.5" width="14" height="5" rx="2.5" />
+          <rect class="bar-fun" x="3" y="22" width="26" height="5" rx="2.5" />
+        </svg>
+        <span>AturKu</span>
+      </a>
+      <a class="button button--primary button--small" href="aplikasi.html">Mulai mencatat</a>
+    </header>
+
+    <main id="isi">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <h1>Uang habis, tapi lupa ke mana?</h1>
+          <p class="lead">
+            AturKu mencatat pengeluaran harianmu dan menunjukkan kategori mana yang paling banyak
+            menghabiskan uang: makan, transport, atau hiburan.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="aplikasi.html">Mulai mencatat</a>
+            <a class="text-link" href="#cara-kerja">Lihat cara kerjanya</a>
+          </div>
+          <p class="hero-note">Gratis, tanpa daftar akun, langsung bisa dipakai.</p>
+        </div>
+
+        <figure class="receipt">
+          <div class="receipt-sheet">
+            <div class="receipt-paper">
+              <p class="receipt-title">AturKu</p>
+              <p class="receipt-date">Catatan satu hari</p>
+              <ul class="receipt-lines">
+                <li data-category="Food">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Nasi uduk dan teh</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="receipt-price">18.000</span>
+                </li>
+                <li data-category="Transport">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Ojek ke kampus</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="receipt-price">14.000</span>
+                </li>
+                <li data-category="Fun">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Tiket bioskop</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="receipt-price">45.000</span>
+                </li>
+                <li data-category="Food">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>Es kopi susu</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="receipt-price">22.000</span>
+                </li>
+              </ul>
+              <p class="receipt-total"><span>Total</span><span>Rp 99.000</span></p>
+              <div
+                class="share-bar"
+                role="img"
+                aria-label="Perbandingan kategori: Makan Rp 40.000, Transport Rp 14.000, Hiburan Rp 45.000"
+              >
+                <span data-category="Food" style="--share: 40"></span>
+                <span data-category="Transport" style="--share: 14"></span>
+                <span data-category="Fun" style="--share: 45"></span>
+              </div>
+              <p class="receipt-note">Paling besar: Hiburan, 45% dari total.</p>
+            </div>
+          </div>
+          <figcaption>Contoh catatan sehari. Angkanya hanya ilustrasi.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="cara-kerja" aria-labelledby="cara-kerja-title">
+        <div class="wrap split">
+          <div class="split-intro">
+            <h2 id="cara-kerja-title">Cara kerjanya sederhana</h2>
+            <p>
+              AturKu membantumu mencatat pengeluaran, melihat polanya, lalu mengatur jatah bulanan.
+              Tidak ada fitur rumit yang perlu dipelajari dulu.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Tulis pengeluaranmu</h3>
+              <p>
+                Isi nama, jumlah, lalu pilih kategori. Angka rupiah otomatis diberi titik supaya
+                mudah dibaca, jadi 25000 langsung tampil sebagai 25.000.
+              </p>
+            </li>
+            <li>
+              <h3>Lihat ke mana uangmu pergi</h3>
+              <p>
+                Total dan grafik lingkaran berubah setiap kali ada catatan baru. Persentase tiap
+                kategori ditulis di samping grafik.
+              </p>
+            </li>
+            <li>
+              <h3>Atur jatah bulananmu</h3>
+              <p>
+                Isi gajimu, lalu AturKu menyarankan pembagiannya dengan rumus 50/30/20. Misalnya
+                gaji Rp 3.000.000 dibagi menjadi Rp 1.500.000 untuk kebutuhan, Rp 900.000 untuk
+                keinginan, dan Rp 600.000 untuk tabungan. Jatah itu dibandingkan dengan
+                pengeluaranmu bulan ini, lengkap dengan sisa per harinya.
+              </p>
+            </li>
+            <li>
+              <h3>Rapikan kapan saja</h3>
+              <p>
+                Salah ketik atau batal beli? Hapus catatannya. Kalau terhapus tanpa sengaja, tekan
+                Urungkan dalam beberapa detik.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="catatan-title">
+        <div class="wrap split">
+          <div class="split-intro">
+            <h2 id="catatan-title">Hal yang perlu kamu tahu</h2>
+            <p>Beberapa jawaban singkat sebelum kamu mulai.</p>
+          </div>
+          <div class="notes">
+            <details>
+              <summary>Di mana catatanku disimpan?</summary>
+              <p>
+                Di browser perangkat yang kamu pakai, termasuk gaji yang kamu isi. Tidak ada server
+                dan tidak ada akun, jadi datamu tidak dikirim ke mana pun.
+              </p>
+            </details>
+            <details>
+              <summary>Bagaimana kalau ganti HP atau menghapus data browser?</summary>
+              <p>
+                Catatan tidak ikut pindah, dan akan hilang jika data browser dihapus. Setiap
+                perangkat punya catatannya sendiri.
+              </p>
+            </details>
+            <details>
+              <summary>Apakah bisa dipakai tanpa internet?</summary>
+              <p>
+                Grafik dan huruf khusus dimuat dari internet saat halaman dibuka. Tanpa itu, total
+                dan riwayat tetap berfungsi, hanya tampilannya lebih sederhana.
+              </p>
+            </details>
+            <details>
+              <summary>Kategori apa saja yang tersedia?</summary>
+              <p>Untuk saat ini ada tiga: Makan, Transport, dan Hiburan.</p>
+            </details>
+            <details>
+              <summary>Apakah saran pembagian gaji itu pasti cocok untukku?</summary>
+              <p>
+                Tidak selalu. Rumus 50/30/20 hanyalah patokan umum, dan ada pilihan 60/20/20 kalau
+                biaya kebutuhanmu besar. Anggap angkanya sebagai titik awal, lalu sesuaikan dengan
+                kondisimu.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="wrap cta-inner">
+          <div>
+            <h2 id="cta-title">Mulai dari satu catatan</h2>
+            <p>Tidak perlu daftar. Buka aplikasinya dan tulis pengeluaran pertamamu hari ini.</p>
+          </div>
+          <a class="button button--accent" href="aplikasi.html">Mulai mencatat</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>AturKu, pencatat pengeluaran harian.</p>
+    </footer>
+  </body>
+</html>

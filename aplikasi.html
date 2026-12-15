@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catat dan atur pengeluaran | AturKu</title>
+    <meta
+      name="description"
+      content="Catat pengeluaran harianmu di AturKu, lihat kategori mana yang paling banyak menghabiskan uang, dan atur pembagian gaji bulanan dengan rumus 50/30/20."
+    />
+    <meta name="theme-color" content="#e8eddf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141c17" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#isi">Lewati ke isi halaman</a>
+
+    <noscript>
+      <p class="notice">
+        AturKu membutuhkan JavaScript untuk mencatat dan menyimpan pengeluaran. Aktifkan
+        JavaScript di browsermu, lalu muat ulang halaman ini.
+      </p>
+    </noscript>
+    <p class="notice" id="storage-warning" role="alert" hidden>
+      Penyimpanan browser tidak bisa dipakai atau datanya rusak. Catatanmu akan hilang saat
+      halaman ditutup.
+    </p>
+
+    <header class="site-header wrap">
+      <a class="logo" href="index.html" aria-label="AturKu, kembali ke beranda">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="bar-food" x="3" y="5" width="22" height="5" rx="2.5" />
+          <rect class="bar-transport" x="3" y="13.5" width="14" height="5" rx="2.5" />
+          <rect class="bar-fun" x="3" y="22" width="26" height="5" rx="2.5" />
+        </svg>
+        <span>AturKu</span>
+      </a>
+      <nav class="site-nav" aria-label="Menu halaman">
+        <a class="text-link" href="#atur">Atur pengeluaran</a>
+        <a class="text-link" href="index.html#cara-kerja">Cara kerja</a>
+      </nav>
+    </header>
+
+    <main class="app wrap" id="isi">
+      <section class="summary">
+        <h1 class="summary-label">Total pengeluaran</h1>
+        <p class="summary-total" id="balance-display">Rp 0</p>
+        <p class="summary-count" id="count-display">Belum ada catatan</p>
+      </section>
+
+      <div class="workspace">
+        <section class="entry" aria-labelledby="entry-title">
+          <h2 id="entry-title">Catat pengeluaran</h2>
+          <form id="expense-form" novalidate>
+            <div class="field">
+              <label for="input-name">Nama pengeluaran</label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                maxlength="60"
+                autocomplete="off"
+                placeholder="Contoh: nasi goreng"
+                aria-describedby="name-error"
+              />
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="input-amount">Jumlah</label>
+              <div class="amount-field">
+                <span class="amount-prefix" aria-hidden="true">Rp</span>
+                <input
+                  type="text"
+                  id="input-amount"
+                  name="amount"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="25.000"
+                  aria-describedby="amount-error"
+                />
+              </div>
+              <p class="field-error" id="amount-error" hidden></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Kategori</legend>
+              <div class="choice-group">
+                <div class="choice" data-category="Food">
+                  <input type="radio" name="category" id="category-food" value="Food" checked />
+                  <label for="category-food"><span class="dot" aria-hidden="true"></span>Makan</label>
+                </div>
+                <div class="choice" data-category="Transport">
+                  <input type="radio" name="category" id="category-transport" value="Transport" />
+                  <label for="category-transport"><span class="dot" aria-hidden="true"></span>Transport</label>
+                </div>
+                <div class="choice" data-category="Fun">
+                  <input type="radio" name="category" id="category-fun" value="Fun" />
+                  <label for="category-fun"><span class="dot" aria-hidden="true"></span>Hiburan</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <button class="button button--primary button--block" type="submit">Simpan catatan</button>
+          </form>
+        </section>
+
+        <div class="overview">
+          <section class="breakdown" aria-labelledby="breakdown-title">
+            <h2 id="breakdown-title">Ke mana uangmu pergi</h2>
+            <div class="breakdown-body">
+              <div class="chart-box" id="chart-box">
+                <canvas
+                  id="expense-chart"
+                  role="img"
+                  aria-label="Diagram lingkaran kosong. Belum ada pengeluaran."
+                ></canvas>
+                <p class="chart-empty" id="chart-empty">Belum ada data</p>
+              </div>
+              <ul class="legend" id="chart-legend"></ul>
+            </div>
+            <p class="chart-fallback" id="chart-fallback" hidden>
+              Grafik tidak bisa dimuat, mungkin karena koneksi internet. Total per kategori tetap
+              tampil di daftar.
+            </p>
+          </section>
+
+          <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title">Riwayat</h2>
+            <div class="history-scroll" role="region" aria-labelledby="history-title" tabindex="0">
+              <ul id="transaction-list"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="workspace" id="atur">
+        <section class="entry" aria-labelledby="budget-title">
+          <h2 id="budget-title">Atur pengeluaran</h2>
+          <form id="budget-form" novalidate>
+            <div class="field">
+              <label for="input-income">Gaji per bulan</label>
+              <div class="amount-field">
+                <span class="amount-prefix" aria-hidden="true">Rp</span>
+                <input
+                  type="text"
+                  id="input-income"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="3.000.000"
+                  aria-describedby="income-hint"
+                />
+              </div>
+              <p class="field-hint" id="income-hint">
+                Boleh juga uang saku atau pemasukan lain. Tersimpan otomatis di browser ini.
+              </p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Rumus pembagian</legend>
+              <div class="choice-group" id="plan-choices">
+                <div class="choice">
+                  <input type="radio" name="plan" id="plan-50-30-20" value="50-30-20" checked />
+                  <label for="plan-50-30-20">50/30/20</label>
+                </div>
+                <div class="choice">
+                  <input type="radio" name="plan" id="plan-60-20-20" value="60-20-20" />
+                  <label for="plan-60-20-20">60/20/20</label>
+                </div>
+              </div>
+              <p class="field-hint" id="plan-hint"></p>
+            </fieldset>
+          </form>
+        </section>
+
+        <div class="overview">
+          <section class="plan" aria-labelledby="plan-title">
+            <h2 id="plan-title">Saran pembagian</h2>
+            <p class="plan-intro" id="plan-intro"></p>
+            <ul class="buckets" id="plan-buckets"></ul>
+            <p class="plan-note">
+              Jatah dihitung dari gaji dikali persentase. Ini patokan umum, bukan nasihat keuangan
+              profesional, jadi sesuaikan dengan kondisimu.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>Catatan disimpan di browser ini saja.</p>
+    </footer>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
