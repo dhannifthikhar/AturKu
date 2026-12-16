@@ -4,8 +4,7 @@ Pencatat pengeluaran harian yang berjalan sepenuhnya di browser. Catat pengeluar
 
 ## Menjalankan
 
-Buka `index.html` di browser (atau jalankan `python3 -m http.server` lalu buka `http://localhost:8000`).
-Grafik memakai Chart.js dan huruf memakai Plus Jakarta Sans, keduanya dimuat dari internet.
+Buka https://aturku-catat.vercel.app/
 
 ## Struktur
 
